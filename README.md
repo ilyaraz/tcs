@@ -29,5 +29,5 @@ $n^{O(1 / D)}$ by Andoni–Do Ba–Indyk–Woodruff.
 an arbitrary symmetric $d$-dimensional normed space with preprocessing time $n^{1.0001} \cdot d^{O(1)}$ and query time
 $n^{0.0001} \cdot d^{O(1)}$. The previous best approximation was $O(\log^2 \log n \cdot \log \log d)$
 by Andoni–Nguyen–Nikolov–Razenshteyn–Waingarten.
-* Simplified version of the embedding of edit distance on $\{0, 1\}^d$ into $\ell_1$ with distortion $2^{O(\sqrt{\log d \log \log d})}$,
-which was shown before by Ostrovsky–Rabain.
+* Simplified version of the embedding of edit distance on $\lbrace 0, 1\rbrace^d$ into $\ell_1$ with distortion $2^{O(\sqrt{\log d \log \log d})}$,
+which was shown before by Ostrovsky–Rabani.
