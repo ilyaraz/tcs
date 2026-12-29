@@ -35,10 +35,13 @@ $n^{0.0001} \cdot d^{O(1)}$. The previous best approximation was $O(\log^2 \log 
 by Andoni–Nguyen–Nikolov–Razenshteyn–Waingarten.
 * Simplified version of the embedding of edit distance on $\lbrace 0, 1\rbrace^d$ into $\ell_1$ with distortion $2^{O(\sqrt{\log d \log \log d})}$,
 which was shown before by Ostrovsky–Rabani.
-* Better time-space trade-off for nearest neighbor search for random high-dimensional instances for $\ell_1$ and $\ell_2$
+* Better time-space trade-off for nearest neighbor search for **random** high-dimensional instances for $\ell_1$ and $\ell_2$
 metrics that improves upon results of Andoni–Laarhoven–Razenshteyn–Waingarten and an appropriately generalized version of
 McCauley’s result. The new data structure uses algebraic techniques that originate in the literature about locally decodable
 codes (LDCs) and private information retrieval (PIR).
+* Greatly simplified and arguably "practical" version of the algorithm of Andoni–Laarhoven–Razenshteyn–Waingarten
+for time-space trade-offs for approximate nearest neighbor search for **worst-case** high-dimensional instances for $\ell_1$
+and $\ell_2$ metrics.
 
 ## Related results
 
