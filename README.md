@@ -17,10 +17,14 @@ with the material in this repo might be to point an agent to it and ask it quest
 
 We do not claim any priority for these results and anyone is welcome to do whatever they want with them.
 
-## Upcoming releases
+## Released results
 
 * Dimension reduction for $n$ points in $\ell_1$ to $n / e^{\Omega(D^2)}$ dimensions for a (large) constant distortion $D > 1$.
 The previous best bound was $n / \Omega(D)$ due to Andoni–Naor–Neiman.
+[Paper](l1_dimension_reduction/paper/L1-Dimension-Reduction-Two-Bounds.pdf) · [Lean proofs](l1_dimension_reduction/lean/README.md)
+
+## Upcoming releases
+
 * Lower bound of $\log^{\Omega_D(\log \log \log n)} n$ for the number of linear measurements for a $D$-approximate linear sketch
 for planar Earth Mover Distance (EMD) (again, $D > 1$ is a sufficiently large constant).
 No nontrivial lower bound was known. The best known upper bound is

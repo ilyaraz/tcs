@@ -1,0 +1,842 @@
+% Build with latexmk -pdf L1-Dimension-Reduction-Two-Bounds.tex (pdfLaTeX and BibTeX).
+\documentclass[11pt,letterpaper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in,headheight=14pt,headsep=18pt,footskip=26pt]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{22,65,110}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Dimension reduction in L1 via local Hilbert maps},
+  pdfsubject={Nonlinear dimension reduction and the dependence on distortion},
+  pdfkeywords={Dimension reduction, metric embeddings, local distortion, metric Markov cotype}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}[1]{\lVert #1\rVert_1}
+\newcommand{\two}[1]{\lVert #1\rVert_2}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\thinspace #1}}
+
+\title[Dimension reduction in \texorpdfstring{$L_1$}{L1}]{Dimension reduction in \texorpdfstring{$L_1$}{L1} via local Hilbert maps}
+\date{December 2026}
+\keywords{Dimension reduction, metric embeddings, local distortion, metric Markov cotype}
+
+\begin{document}
+\begin{abstract}
+For every integer $2\le k\le n$, we embed any $n$ points of $L_1$
+in $\ell_1^m$ with distortion $O(\sqrt{\log k})$ and
+$m=O(n/k+\log n)$. For sufficiently large distortion $D$, this gives
+$m=O(ne^{-cD^2}+\log n)$ with a universal $c>0$.
+Combining earlier estimates gives distortion $O(\log k)$ in the
+same dimension. We first embed at most $n/k$ representatives and
+label each point by the image of its representative. A single
+Hilbert map, obtained by restricting measured descent to the first
+$k$ ranks, separates nearby points and guides random walks that
+smooth the labels. The smoothed map is $O(\sqrt{\log k})$-Lipschitz,
+yet it moves each label by at most a universal constant times the
+distance to the $k$th nearest point, counting the point itself.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Newman and Rabinovich~\cite{NR} showed that $O(n)$ coordinates
+suffice to embed any $n$ points of $L_1$ in $\ell_1$ with distortion
+two. How much distortion must we allow to reduce this bound to
+$O(n/k)$? We prove that $O(\sqrt{\log k})$ suffices whenever
+$n/k\ge\log n$.
+
+In Hilbert space, the Johnson--Lindenstrauss lemma~\cite{JL} gives
+logarithmic dimension at any fixed distortion greater than one.
+In $L_1$, every fixed distortion requires polynomial dimension in
+the worst case. Brinkman and Charikar~\cite{BC} showed that some
+$n$-point sets require $\Omega(n^{a/D^2})$ coordinates at distortion
+$D$, for a universal $a>0$.
+
+For $n\ge2$ and $D\ge1$, let $m_1(n,D)$ be the least $m$ for which
+every $n$-point subset $X$ of a real $L_1$ space admits a map
+$F:X\to\ell_1^m$ satisfying
+\begin{equation}\label{eq:distortion}
+   d(x,y)\le \one{F(x)-F(y)}\le Dd(x,y)
+   \qquad(x,y\in X).
+\end{equation}
+Here $d$ is the distance on $X$. We count the coordinates of the
+target and scale $F$ so that it contracts no distance. The map may
+be nonlinear and need only be defined on $X$.
+
+\begin{theorem}\label{thm:rank}
+There is a universal constant $C\ge2$ such that for all integers
+$2\le k\le n$,
+\[
+ m_1(n,C\sqrt{\log k})\lesssim n/k+\log n .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:dimension}
+For $C$ as in Theorem~\ref{thm:rank} and $c=C^{-2}$,
+\begin{equation}\label{eq:tradeoff}
+ m_1(n,D)\lesssim ne^{-cD^2}+\log n \qquad (D\ge C).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $k=\min\{n,\lfloor e^{cD^2}\rfloor\}$. Since $D\ge C$,
+we have $k\ge2$ and $C\sqrt{\log k}\le D$. If $k<n$, then
+$n/k\le2ne^{-cD^2}$. If $k=n$, then $n/k=1=O(\log n)$.
+In either case Theorem~\ref{thm:rank} gives~\eqref{eq:tradeoff}.
+\end{proof}
+
+For sufficiently large $D\le\sqrt{\log n}$, Naor~\cite[(31)]{NaorGap}
+and Regev and Vidick~\cite[p.~2]{RV} report the bound
+$m_1(n,D)\lesssim n/D$ of Andoni, Naor, and Neiman~\cite{ANN}.
+A stronger comparison follows by combining two estimates of
+Charikar, Makarychev, and Makarychev~\cite[Lemmas~2.8 and~2.9]{CMM}
+with cut sparsification and projection. We give the deduction in
+Section~\ref{sec:comparison}.
+
+\begin{proposition}[Logarithmic distortion]\label{prop:comparison}
+There is a universal constant $C_1\ge2$ such that for
+$2\le k\le n$ and $D\ge C_1$,
+\[
+ m_1(n,C_1\log k)\lesssim n/k+\log n,\qquad
+ m_1(n,D)\lesssim ne^{-D/C_1}+\log n .
+\]
+\end{proposition}
+
+For example, in $O(n/\log n)$ coordinates, Theorem~\ref{thm:rank}
+improves the distortion bound from $O(\log\log n)$ to
+$O(\sqrt{\log\log n})$. At $D=\lambda\sqrt{\log n}$ for any
+fixed $0<\lambda<C$, Proposition~\ref{prop:comparison} saves a
+subpolynomial factor in dimension, while~\eqref{eq:tradeoff} gives
+$O(n^{1-(\lambda/C)^2}+\log n)$ coordinates for large $n$.
+The endpoint $k=n$ already follows from the Euclidean embedding of
+Chang, Naor, and Ren~\cite[Theorem~20]{CNR} by projection.
+Whether $m_1(n,D)=o(n)$ for some fixed $D$ remains open.
+
+\subsection{Proof overview}\label{sec:overview}
+Let $r_x$ be the distance from $x$ to its $k$th nearest point,
+counting $x$ first. Choose at most $n/k$ representatives so that
+each $x$ lies within $2r_x$ of its representative. We embed the
+representatives in $O(n/k)$ coordinates and give each $x$ the
+image $g(x)$ of its representative.
+
+When $d(x,y)$ is much larger than $r_x+r_y$, the labels preserve
+the distance up to a constant factor. Nearby points can have
+identical labels if they share a representative, or labels far apart
+if they have different representatives.
+
+Following the decomposition of Charikar, Makarychev, and
+Makarychev~\cite[\S2.5]{CMM}, we seek two maps with Lipschitz
+constants at most $L=O(\sqrt{\log k})$. The first map $u$ smooths the labels
+by moving each $g(x)$ by at most $O(r_x)$. This leaves a deficit
+of at most $O(r_x+r_y)$ in the distance between $x$ and $y$.
+To cover that deficit we use a map $h$ into Hilbert space with
+\[
+ \min\{d(x,y),r_x+r_y\}\le\two{h(x)-h(y)}\le Ld(x,y).
+\]
+In Lemma~\ref{lem:combine} we append a scaled projection of $h$
+to $u$ using only $O(\log n)$ additional coordinates.
+
+The challenge is to keep the displacement independent of $L$.
+An $O(L)$-Lipschitz extension of the representative map would
+give only $O(Lr_x)$ by comparison with the representative. Covering
+that larger deficit with $h$ would cost another factor of $L$.
+
+We use $h$ a second time to control the displacement. In
+Section~\ref{sec:smoothing} we put weights on pairs of nearby
+points and run a random walk on the resulting graph. The key step
+is Lemma~\ref{lem:localize}. We perturb $h$ inside small balls to
+reduce its energy, then use the drift and mean squared step of the
+perturbed map to choose stopping probabilities. With a single choice
+of these probabilities, the mean squared distance to the endpoint
+is at most $r_x^2$ from every starting point $x$. To prove this
+we use the lower bound on $h$ only in the annulus
+$r_x/3\le d(x,y)\le r_x/2$. The energy of $h$ controls the total
+cost of increasing the stopping weights. Metric Markov cotype two
+of $\ell_1$ and a minimax argument then give both estimates on $u$.
+
+Section~\ref{sec:local} constructs $h$ by combining random zero sets
+across scales. Averaging over ranks up to $k$ gives the dependence on
+$\log k$, and extra weight at rank $k$ supplies the separation needed
+for distant pairs.
+
+\smallskip
+\noindent\emph{Conventions.}
+Logarithms are natural, and all implicit constants are universal.
+When a reference lists a preprint or full version, we use its numbering.
+
+\section{Separating short and long distances}\label{sec:baseline}
+
+Let $(X,d)$ be an $n$-point metric space. Write
+$B(x,t)=\{z\in X:d(x,z)\le t\}$ and define the radius of rank $q$ by
+\[
+ R_q(x)=\min\{t:|B(x,t)|\ge q\}\qquad(2\le q\le n).
+\]
+We count the center. Even with ties, the open ball of radius $R_q(x)$
+contains fewer than $q$ points. Since $B(x,t)\subseteq B(y,t+d(x,y))$,
+each $R_q$ is $1$-Lipschitz~\cite[Lemma~2.4]{CMM}. Fix $k$ and write
+\begin{equation}\label{eq:radii}
+ r_x=R_k(x),\qquad R_{xy}=r_x+r_y,\qquad
+ \tau(x,y)=\min\{d(x,y),R_{xy}\}.
+\end{equation}
+
+\subsection{Choosing the representatives}\label{sec:inputs}
+We use the density net of Chan, Dinitz, and Gupta
+\cite[Definition~5 and Lemma~1]{CDG}, as in~\cite[Lemma~2.3]{CMM}.
+Process the balls $B(x,r_x)$ in order of increasing radius, breaking
+ties arbitrarily. Keep a ball if it misses all those already kept.
+Let $S$ consist of the centers of the kept balls. For each $x$,
+choose a kept ball of radius at most $r_x$ that meets $B(x,r_x)$
+and call its center $\pi(x)$. The kept balls are disjoint and each
+contains at least $k$ points. Thus
+\begin{equation}\label{eq:net}
+  |S|\le\lfloor n/k\rfloor,\qquad d(x,\pi(x))\le 2r_x .
+\end{equation}
+
+Suppose now that $X\subseteq L_1$. Every finite $L_1$ metric is a
+nonnegative sum of cut metrics
+\cite[Theorem~4.2.6]{DL}, \cite[(35)]{Nao12}. Thus
+\begin{equation}\label{eq:cuts}
+ d(x,y)=\sum_{U\subseteq X} w_U|\ind_U(x)-\ind_U(y)|,
+ \qquad w_U\ge0 .
+\end{equation}
+Each cut contributes one coordinate $w_U\ind_U(x)$. On $S$, the
+sparsification theorem of Newman and Rabinovich~\cite[Theorem~14]{NR}
+lets us retain and reweight just $O(|S|)$ cuts. With error parameter
+$1/3$ and a common rescaling, we obtain
+\begin{equation}\label{eq:sparse}
+ f:S\to\ell_1^m,\qquad m=O(|S|),\qquad
+ d(i,j)\le\one{f(i)-f(j)}\le 2d(i,j).
+\end{equation}
+For $|S|=1$ take $f=0$. For the deduction from Batson--Spielman--Srivastava
+sparsification~\cite[Theorem~3.1]{BSS}, see~\cite[Theorem~5.1]{Nao12}.
+
+Give $x$ the label $g(x)=f(\pi(x))$. By the triangle inequality,
+\eqref{eq:net} and~\eqref{eq:sparse} give
+\begin{equation}\label{eq:coarse-net}
+ d(x,y)-2R_{xy}\le\one{g(x)-g(y)}\le 2d(x,y)+4R_{xy}.
+\end{equation}
+We will smooth the labels to remove the additive term in the
+upper bound while keeping the error in the lower bound of order
+$R_{xy}$.
+
+\subsection{Combining the maps}
+Suppose $h:X\to\cH$ maps $X$ into a real Hilbert space and satisfies
+\begin{equation}\label{eq:local}
+ \tau(x,y)\le \two{h(x)-h(y)}\le Ld(x,y).
+\end{equation}
+We truncate only the lower bound. The upper bound measures expansion
+against the original distance $d(x,y)$.
+
+\begin{lemma}\label{lem:combine}
+Suppose $h$ satisfies~\eqref{eq:local} and $u:X\to\ell_1^m$ satisfies
+\begin{equation}\label{eq:long}
+ d(x,y)-A R_{xy}\le\one{u(x)-u(y)}\le B d(x,y)
+ \qquad(A\ge1).
+\end{equation}
+Then $X$ embeds in $\ell_1^{m+O(\log n)}$ with distortion at most
+$B+3AL$.
+\end{lemma}
+
+\begin{proof}
+By Johnson--Lindenstrauss~\cite[Lemma~1]{JL}, $h(X)$ embeds in
+$\ell_2^s$ with distortion $3/2$ for $s=O(\log n)$. Figiel,
+Lindenstrauss, and Milman~\cite[Example~3.1(iii)]{FLM} embed
+$\ell_2^s$ in $\ell_1^{O(s)}$ with distortion two. After rescaling,
+the composition $J$ satisfies
+\begin{equation}\label{eq:projection}
+ \two{h(x)-h(y)}
+ \le\one{Jh(x)-Jh(y)}
+ \le3\two{h(x)-h(y)}.
+\end{equation}
+See~\cite[\S2, Lemma~2.1]{AC} and~\cite[\S5]{Mat} for direct
+projections into $\ell_1$.
+
+Set $F(x)=(u(x),A Jh(x))$. In $\ell_1$ the two distances add.
+If $d(x,y)\le R_{xy}$, the second map alone contributes at least
+$d(x,y)$. Otherwise it contributes at least $A R_{xy}$, enough
+to cover the deficit in~\eqref{eq:long}. The upper bounds add to
+$(B+3AL)d(x,y)$.
+\end{proof}
+
+\subsection{The logarithmic bound}\label{sec:comparison}
+\begin{proof}[Proof of Proposition~\ref{prop:comparison}]
+Set $s=\lceil n/k\rceil$ and $q=\lceil n/s\rceil$, so $2\le q\le k$.
+We apply Lemma~\ref{lem:combine} at rank $q$ using two estimates
+from~\cite[\S2]{CMM}.\footnote{We may assume, as in~\cite[\S2]{CMM},
+that all pairwise distances are distinct.
+Append a coordinate $\varepsilon 2^i$ to $x_i$ in an $L_1$ direct sum.
+The slopes $2^j-2^i$ for $i<j$ are distinct, so only finitely many
+$\varepsilon>0$ produce ties. As $\varepsilon\downarrow0$, pad the
+images with zeros to a common dimension and translate the first image
+to the origin. The images are then uniformly bounded, so a subsequence
+converges and~\eqref{eq:distortion} passes to the limit.}
+
+\emph{Long distances.} By the sparsification used in~\eqref{eq:sparse},
+every $s$-point subset embeds with distortion two in a common
+$\ell_1^m$, $m=O(s)$. By~\cite[Lemma~2.8]{CMM}, we obtain~\eqref{eq:long}
+in this same target with $A=7\cdot2+2=16$ and $B=O(\log(n/s))$.
+
+\emph{Short distances.} For $p=2$, \cite[Lemma~2.9]{CMM} gives
+\eqref{eq:local} with $L=O(\log q)$ after rescaling.
+
+Lemma~\ref{lem:combine} now gives distortion $B+3AL=O(\log k)$ in
+$m+O(\log n)=O(n/k+\log n)$ coordinates. For the second bound, take
+$k=\min\{n,\lfloor e^{D/C_1}\rfloor\}$ as in Corollary~\ref{cor:dimension}.
+\end{proof}
+
+\subsection{Proof of the main theorem}
+We need two lemmas. Section~\ref{sec:local} constructs the Hilbert
+map $h$. Section~\ref{sec:smoothing} uses $h$ to smooth the labels
+without adding coordinates.
+
+\begin{lemma}[Local Hilbert map]\label{lem:local}
+For every $n$-point subset $X$ of $L_1$ and every $2\le k\le n$,
+there is a map $h$ into a finite-dimensional Hilbert space that
+satisfies~\eqref{eq:local} with $1\le L\lesssim\sqrt{\log k}$.
+\end{lemma}
+
+The smoothing step uses only two properties of the rank radii,
+positivity and the Lipschitz bound. For brevity write
+$d_{ij}=d(i,j)$ and $g_i=g(i)$, and likewise for other maps.
+
+\begin{lemma}[Smoothing]\label{lem:smooth}
+Let $(X,d)$ be a finite metric space and $i\mapsto r_i$ a positive
+$1$-Lipschitz function. Put $R_{ij}=r_i+r_j$ and
+$\tau(i,j)=\min\{d_{ij},R_{ij}\}$.
+Suppose $h:X\to\cH$ satisfies~\eqref{eq:local} with $L\ge1$.
+Let $K>0$ and let $g:X\to\ell_1^m$ satisfy
+\begin{equation}\label{eq:coarse}
+  \one{g_i-g_j}\le K(d_{ij}+R_{ij}) \qquad (i,j\in X).
+\end{equation}
+There is a map $u:X\to\ell_1^m$ with
+\begin{equation}\label{eq:smooth}
+  \one{u_i-g_i}\le 5000 K r_i,\qquad
+  \one{u_i-u_j}\le 110000 KL d_{ij}\qquad (i,j\in X).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank} assuming Lemmas~\ref{lem:local} and~\ref{lem:smooth}]
+Choose the representatives $S$ and the map $f$ as in~\eqref{eq:net}
+and~\eqref{eq:sparse}. Let $g=f\circ\pi$. By~\eqref{eq:coarse-net},
+these labels satisfy~\eqref{eq:coarse} with $K=4$.
+
+Take $h$ from Lemma~\ref{lem:local} with $1\le L\lesssim\sqrt{\log k}$.
+Lemma~\ref{lem:smooth} gives a map $u$ with Lipschitz constant
+$O(L)$ and $\one{u_i-g_i}\le H r_i$ for a universal constant $H$.
+The lower bound in~\eqref{eq:coarse-net} therefore gives
+\[
+ \one{u_i-u_j}\ge \one{g_i-g_j}-H R_{ij}
+                  \ge d_{ij}-(2+H)R_{ij}.
+\]
+In Lemma~\ref{lem:combine} we can thus take $A=2+H$ and $B=O(L)$.
+Since $H$ is independent of $L$, the distortion is
+$B+3AL=O(\sqrt{\log k})$. The number of coordinates is
+$m+O(\log n)=O(n/k+\log n)$ by~\eqref{eq:net} and~\eqref{eq:sparse}.
+\end{proof}
+
+\section{A local map into Hilbert space}\label{sec:local}
+
+Up to a factor of two, \eqref{eq:local} asks for \emph{strong local
+distortion} in the sense of Abraham, Bartal, and Neiman~\cite{ABN}.
+They exclude the center, so their rank is $k-1$. Applying their
+lower bound in both orders gives the cutoff
+$\min\{d(x,y),\max\{r_x,r_y\}\}$. For general metrics they obtain
+distortion $O(\log k)$ in Hilbert space. See also
+\cite[Lemma~2.9 and Remark~2.10]{CMM}.
+
+When $k=n$, Lemma~\ref{lem:local} is the Euclidean embedding theorem
+of Chang, Naor, and Ren~\cite[Theorem~20]{CNR}. For smaller $k$, one
+might try to apply their theorem to each neighborhood of $k$ points.
+The resulting maps need not agree where the neighborhoods overlap.
+
+We combine random zero sets at different scales by measured
+descent~\cite{KLMN}. The normalization
+$\log(\mu(X)/\min_x\mu(\{x\}))$ in~\cite[Theorem~67, (284)--(285)]{CNR}
+is at least $\log n$ for every positive measure on $X$. To replace
+$\log n$ by $\log k$, we average only over the first $k$ ranks and
+give rank $k$ extra weight to separate distant pairs.
+
+\subsection{One scale}
+A random zero set~\cite{ALN,ALNF} separates $x$ and $y$ by
+containing $y$ and staying away from $x$. The separation at scale
+$\Delta$ depends on how fast balls grow around $x$.
+
+For $X\subseteq L_1$, the cut representation~\eqref{eq:cuts} gives
+vectors $z_x=(\sqrt{w_U}\ind_U(x))_U$ with
+$\two{z_x-z_y}^2=d(x,y)$. Thus $x\mapsto z_x$ is quasisymmetric
+with modulus $t\mapsto\sqrt t$. Theorem~1 of Chang, Naor, and
+Ren~\cite{CNR} applies with counting measure.
+
+Fix $\Delta>0$ and write
+$G_\Delta(x)=|B(x,b\Delta)|/|B(x,a\Delta)|$.
+For universal constants $0<a<1/4$, $b\ge4$, $\beta>0$, and $p_0>0$,
+their theorem gives a random nonempty set $Z_\Delta\subseteq X$
+such that whenever $d(x,y)\ge\Delta$,
+\begin{equation}\label{eq:zero}
+ \Prob\left[y\in Z_\Delta,\ \
+ d(x,Z_\Delta)\ge
+ \frac{\beta\Delta}{\sqrt{1+\log G_\Delta(x)}}\right]\ge p_0 .
+\end{equation}
+We may decrease $a$ and increase $b$ as specified, since both
+changes weaken the required separation.
+
+\subsection{Combining scales at a fixed rank}\label{sec:mixing}
+Fix $2\le q\le k$. We claim that one random $1$-Lipschitz function
+$F_q:X\to\R$ satisfies the following estimate for every dyadic
+scale $\Delta=2^j$ and every pair $x,y$ in $X$.
+\begin{equation}\label{eq:mix}
+ \left.
+ \begin{aligned}
+  d(x,y)&\ge\Delta\\
+  a\Delta\le R_q(x)&\le 8b\Delta
+ \end{aligned}
+ \right\}
+ \quad\Longrightarrow\quad
+ \E|F_q(x)-F_q(y)|^2\gtrsim
+     \frac{\Delta^2}{1+\log G_\Delta(x)} .
+\end{equation}
+
+We adapt the construction in~\cite[\S10]{CNR}. Group points by
+the size of $R_q$, setting
+\[
+ X_s=\{z\in X:2^{s-1}<R_q(z)\le2^s\}\qquad(s\in\mathbb Z).
+\]
+Choose a universal integer $M$ with $2^{-M}\le a<8b\le2^M$.
+Draw one zero set $Z_{2^l}$ for each scale needed below. To form
+$W$, make the following choice independently for each nonempty
+$X_s$ and independently of the zero sets.
+\begin{itemize}
+\item With probability $1/2$, include all of $X_s$.
+\item Otherwise, choose an integer $l$ uniformly from
+      $[s-M-1,s+M+1]$ and include precisely $X_s\cap Z_{2^l}$.
+\end{itemize}
+Groups that choose the same scale use the same zero set.
+Set $F_q(z)=d(z,W)$, or $F_q\equiv0$ if $W$ is empty.
+
+Suppose $x\in X_s$ and $\Delta=2^j$ satisfy the hypotheses
+of~\eqref{eq:mix}. Then $|j-s|\le M$. Every $z$ with
+$d(x,z)<a\Delta/2$ satisfies $R_q(x)/2<R_q(z)<2R_q(x)$, since
+$R_q$ is $1$-Lipschitz. Thus the whole neighborhood lies in
+$X_{s-1}\cup X_s\cup X_{s+1}$.
+
+Suppose each of these three groups, if nonempty, chooses the second
+rule with $l=j$. Each does so with probability $1/(2(2M+3))$.
+Then $W$ agrees with $Z_\Delta$ throughout the neighborhood.
+If $y$ lies outside the three groups, require its group to choose
+the first rule. These choices have joint probability bounded below
+by a universal constant and are independent of the zero sets.
+
+When the event in~\eqref{eq:zero} also occurs, $y\in W$ and
+\[
+ F_q(x)\ge \min\left\{\frac{a\Delta}{2},
+             \frac{\beta\Delta}{\sqrt{1+\log G_\Delta(x)}}\right\},
+ \qquad F_q(y)=0 .
+\]
+Taking the mean square proves~\eqref{eq:mix}.
+
+\subsection{Choosing the rank}
+Suppose the inner and outer balls at $x$ contain $u$ and $v<k$
+points. Every rank $u<q\le v$ puts $R_q(x)$ between their radii.
+Giving this interval probability proportional to $\log(v/u)$
+will offset the denominator in~\eqref{eq:mix}. For pairs separated
+by a distance comparable to or larger than the rank radius, we can
+use rank $k$ alone. We reserve half the probability for this choice.
+
+\begin{proof}[Proof of Lemma~\ref{lem:local}]
+Draw $q$ with probabilities
+\[
+ \Prob[q=j]=\frac12\ind_{\{j=k\}}
+         +\frac{\log j-\log(j-1)}{2\log k}
+       \qquad(2\le j\le k).
+\]
+The logarithmic terms telescope to $1/2$. Given $q$, draw $F_q$ as
+above. We claim that
+\begin{equation}\label{eq:rank-payoff}
+ \E|F_q(x)-F_q(y)|^2\gtrsim\frac{\tau(x,y)^2}{\log k}.
+\end{equation}
+
+Fix distinct $x,y$ and put $s=d(x,y)$ and $r=\max\{r_x,r_y\}$.
+
+\smallskip
+\noindent\emph{Pairs with $s\ge r/(4b)$.}
+Assume $r_x=r$ by symmetry. Choose a dyadic $\Delta\in[r/(8b),r/(4b))$.
+Then $\Delta\le s$ and $a\Delta\le R_k(x)\le8b\Delta$.
+The ball $B(x,b\Delta)$ has fewer than $k$ points because
+$b\Delta<r_x$. Thus $G_\Delta(x)\le k$. The event $q=k$ has
+probability at least $1/2$, so~\eqref{eq:mix} gives
+\[
+ \E|F_q(x)-F_q(y)|^2
+ \gtrsim\frac{\Delta^2}{1+\log k}
+ \gtrsim\frac{\tau(x,y)^2}{\log k},
+\]
+since $\tau(x,y)\le2r$.
+
+\smallskip
+\noindent\emph{Pairs with $s<r/(4b)$.}
+Choose a dyadic $\Delta\in[s/2,s)$. Both rank radii are at least
+$r-s>b\Delta$, so both outer balls of radius $b\Delta$ contain
+fewer than $k$ points. The inner balls of radius $a\Delta$ are
+disjoint because $2a\Delta<s$, and each outer ball contains both
+inner balls because $s+a\Delta\le b\Delta$.
+
+By symmetry, assume the inner ball at $x$ is no larger than the
+one at $y$. Set $u=|B(x,a\Delta)|$ and
+$v=|B(x,b\Delta)|$. We have $2u\le v<k$. Our rule for drawing $q$
+gives
+\[
+ \Prob[u<q\le v]=\frac{\log(v/u)}{2\log k}.
+\]
+For every such rank, $a\Delta<R_q(x)\le b\Delta$. Multiplying the
+bound in~\eqref{eq:mix} by this probability yields
+\[
+ \E|F_q(x)-F_q(y)|^2
+ \gtrsim \frac{\Delta^2}{\log k}
+            \frac{\log(v/u)}{1+\log(v/u)}
+ \gtrsim \frac{s^2}{\log k},
+\]
+where the last inequality uses $v/u\ge2$. This proves~\eqref{eq:rank-payoff}.
+
+Each realization of $F_q$ is $1$-Lipschitz, so $x\mapsto F_q(x)$
+is $1$-Lipschitz into $L_2$ of the joint probability space. Scale
+this map by a sufficiently large universal multiple of $\sqrt{\log k}$
+and restrict the target to the span of its $n$ images.
+\end{proof}
+
+\smallskip
+\noindent\emph{Sharpness of Lemma~\ref{lem:local}.}
+Take $k$ points of $\ell_1$ with Euclidean distortion
+$\gtrsim\sqrt{\log k}$~\cite[Theorem~20]{CNR}. Add $n-k$ points
+on a new coordinate axis, each farther from the original set than
+its diameter. For each original point $x$, the radius $r_x$ is
+now the distance to the farthest original point. Thus $\tau=d$
+on the original set and~\eqref{eq:local} forces
+$L\gtrsim\sqrt{\log k}$. This proves sharpness for the Hilbert
+map alone. The optimal tradeoff for the final $\ell_1$ target
+remains open.
+
+\section{Smoothing the labels}\label{sec:smoothing}
+
+The key to Lemma~\ref{lem:smooth} is that the displacement bound in
+\eqref{eq:smooth} is independent of $L$. In the proof of
+Theorem~\ref{thm:rank}, an extension $u$ of $f$ to $X$ with
+Lipschitz constant $B$ would give only
+\[
+ \one{u_i-g_i}=\one{u_i-u_{\pi(i)}}\le B d(i,\pi(i))\le 2B r_i.
+\]
+Using this estimate alone would give $A=2+2B$ in
+Lemma~\ref{lem:combine}. We need $B=O(L)$ and $A=O(1)$ simultaneously.
+
+Naor~\cite[Corollary~7]{Deh} proved that Lipschitz maps from subsets
+of Hilbert space into $L_1$ extend with a universal loss. To apply
+such a theorem to $h(X)$ we would first need Lipschitz control of
+the labels as a function of $h$. For distant pairs, $h$ guarantees
+separation only up to $R_{ij}$, while the labels can be much farther
+apart.
+
+Following Ball's approach to Lipschitz extension~\cite{Ball92,MN13},
+we replace the pointwise bounds by one weighted inequality. The
+weights define a random walk. Metric Markov cotype two of $\ell_1$
+reduces the problem to bounding the mean squared change in the label
+from the start of the walk to its end. We use $h$ to choose where
+to stop the walk.
+
+\subsection{A weighted inequality}\label{sec:weighted}
+Divide the labels by $K$ so that~\eqref{eq:coarse} holds with $K=1$.
+We call a pair $i\ne j$ a \emph{short edge} if
+\begin{equation}\label{eq:short}
+  d_{ij}\le\frac1{10}\min\{r_i,r_j\}.
+\end{equation}
+On all other distinct pairs we have $R_{ij}\le21d_{ij}$, since the
+smaller radius is at most $10d_{ij}$ and the larger exceeds it by
+at most $d_{ij}$. On these pairs, the displacement bound alone
+will control expansion.
+
+Give each short edge a nonnegative weight $b_{ij}=b_{ji}$ and set
+$b_{ij}=0$ elsewhere. We count both orientations in the energies
+\[
+ \cE_b(v)=\sum_{i,j} b_{ij}\|v_i-v_j\|^2,\qquad
+ \cE_b(d)=\sum_{i,j}b_{ij}d_{ij}^2.
+\]
+The norm in $\cE_b(v)$ is that of the target of $v$.
+
+\begin{lemma}[Weighted criterion]\label{lem:weighted}
+Let $L\ge1$, suppose $g$ satisfies~\eqref{eq:coarse} with $K=1$, and set
+$C_0=5000$. Assume that for every choice of weights $b$ on short
+edges and weights $\alpha_i>0$ on vertices, some map
+$u:X\to\ell_1^m$ satisfies
+\begin{equation}\label{eq:weighted}
+ \sum_i\alpha_i\one{u_i-g_i}^2+\cE_b(u)
+ \le C_0^2\left(\sum_i\alpha_i r_i^2 + L^2\cE_b(d)\right).
+\end{equation}
+Then one map satisfies all the inequalities in~\eqref{eq:smooth}
+with $K=1$.
+\end{lemma}
+
+\begin{proof}
+Following Ball~\cite[Lemma~1.1]{Ball92} and Mendel and
+Naor~\cite[Lemma~5.2]{MN13}, write $\Psi(u,\alpha,b)$ for the left
+side of~\eqref{eq:weighted} minus the right. Normalize
+$\sum_i\alpha_i+\sum_{i,j}b_{ij}=1$ and allow $\alpha_i=0$.
+Clip each $u_i$ to the smallest coordinate box containing $g(X)$.
+This fixes $g(X)$ and never increases an $\ell_1$ distance.
+
+Both domains are compact and convex. The function $\Psi$ is
+continuous, convex in $u$, and affine in the weights. Sion's minimax
+theorem~\cite[Theorem~3.4]{Sion} gives
+\[
+ \min_u\max_{\alpha,b}\Psi(u,\alpha,b)
+ =\max_{\alpha,b}\min_u\Psi(u,\alpha,b)\le0 .
+\]
+The inequality holds because the inner minimum on the right depends
+continuously on the weights and is nonpositive whenever all
+$\alpha_i>0$.
+
+Take a minimizer on the left. Concentrating all the weight at vertex
+$i$ gives $\one{u_i-g_i}\le C_0 r_i$. Putting half the weight on
+each orientation of a short edge gives $\one{u_i-u_j}\le C_0Ld_{ij}$.
+On every other pair, the triangle inequality gives
+\[
+ \one{u_i-u_j}\le d_{ij}+(1+C_0)R_{ij}
+ \le (22+21C_0)d_{ij}\le 110000L d_{ij}.\qedhere
+\]
+\end{proof}
+
+\subsection{A walk on the weighted graph}\label{sec:cotype}
+Fix $\alpha,b$ as in Lemma~\ref{lem:weighted}. We will prove
+\eqref{eq:weighted} with larger weights $a_i\ge\alpha_i$ on the left.
+These weights determine where the walk stops.
+
+At vertex $i$, let $b_i=\sum_j b_{ij}$. Stop with probability
+$a_i/(a_i+b_i)$ and move to $j$ with probability $b_{ij}/(a_i+b_i)$.
+The minimum stopping probability is positive, so the walk stops
+almost surely. Let $Q_{ij}$ be the probability that a walk from $i$
+stops at $j$. Write $A=\diag(a_i)$ and define the graph Laplacian by
+$(\cL v)_i=\sum_j b_{ij}(v_i-v_j)$.
+Conditioning on the first step gives $(A+\cL)Q=A$. Since $A$ is
+positive definite and $\cL$ is positive semidefinite, we have
+\begin{equation}\label{eq:resolvent}
+                  Q=(A+\cL)^{-1}A .
+\end{equation}
+
+Naor~\cite[Added in proof]{Deh} announced joint work with
+Mendel~\cite{MN26} proving metric Markov cotype two of $L_1$.
+We use the following geometric stopping estimate from the proof
+for $\ell_1$ in~\cite[\S5.2]{OAIc}.
+
+\begin{lemma}[Geometric stopping]\label{lem:cotype}
+For every symmetric $b\ge0$, positive $a$, and $g:X\to\ell_1^m$,
+there is a map $u:X\to\ell_1^m$ with
+\begin{equation}\label{eq:cotype}
+ \sum_i a_i\one{u_i-g_i}^2+\cE_b(u)
+ \le 108\sum_{i,j}a_i Q_{ij}\one{g_i-g_j}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We realize $Q$ by stopping a reversible chain at an independent
+geometric time. Choose an integer $t\ge\max\{1,\max_i b_i/a_i\}$.
+Then $P=I-t^{-1}A^{-1}\cL$ is stochastic and reversible with respect
+to $\nu_i=a_i/\sum_j a_j$, since $t a_iP_{ij}=b_{ij}$ for $i\ne j$. Stop the $P$-chain after
+a geometric number of steps with mean $t$, allowing zero steps.
+For $p_*=1/(1+t)$, the resulting transition matrix is
+\[
+ \sum_{s\ge0} p_*(1-p_*)^s P^s
+       =(I+t(I-P))^{-1}=(A+\cL)^{-1}A=Q .
+\]
+Apply the geometric stopping estimate in OpenAI's proof of metric
+Markov cotype two of $\ell_1$~\cite[\S5.2, first display after (5.5)]{OAIc}
+to $P,\nu,t$ and the labels $g_i$. Multiply by $\sum_i a_i$.
+The edge coefficients become $t a_iP_{ij}$, and the diagonal terms
+vanish. This gives~\eqref{eq:cotype}. Projecting the points onto
+their first $m$ coordinates fixes the labels and cannot increase
+the left side.
+\end{proof}
+
+For fixed weights, $u_i$ can be the expected coordinatewise median
+of the terminal labels of three independent walks from $i$
+\cite[\S5.3, (5.6)]{OAIc}. Lemma~\ref{lem:weighted} lets us vary
+this map with the weights.
+
+\subsection{Choosing the stopping probabilities}\label{sec:localize}
+Increasing $a_i$ makes the walk more likely to stop at $i$, but it
+also gives more weight to walks starting at $i$ on the right
+of~\eqref{eq:cotype}. To quantify this tradeoff, use
+$r_j\le r_i+d_{ij}$ in~\eqref{eq:coarse} to get
+\[
+ \one{g_i-g_j}\le 2(d_{ij}+r_i),\qquad
+ \sum_j Q_{ij}\one{g_i-g_j}^2
+ \le8\left(\sum_j Q_{ij}d_{ij}^2+r_i^2\right).
+\]
+Thus it suffices to bound the mean squared distance from the starting
+point $i$ by $r_i^2$ and to limit the increase in $\sum_i a_i r_i^2$.
+
+\begin{lemma}[Localization]\label{lem:localize}
+Let $r$ be positive and $1$-Lipschitz. Suppose $b$ is symmetric,
+nonnegative, and supported on short edges, and let $h$ satisfy
+\eqref{eq:local}. For any $\alpha_i>0$ we can choose $a_i\ge\alpha_i$
+so that
+\begin{align}
+  \sum_i a_i r_i^2
+    &\le \sum_i\alpha_i r_i^2+10^4 L^2\cE_b(d), \label{eq:budget}\\
+  \sum_j Q_{ij}d_{ij}^2 &\le r_i^2\qquad(i\in X), \label{eq:endpoint}
+\end{align}
+where $Q$ is given by~\eqref{eq:resolvent}.
+\end{lemma}
+
+\begin{proof}
+We will bound the walk's mean squared distance from $i$ using
+the squared displacement of a Hilbert map $v$ close to $h$.
+We need separation only at the boundary of a ball of radius
+$r_i/3$. Small perturbations of $h$ preserve enough of this
+separation. This lets us minimize energy and choose a single map
+$v$ and a single set of stopping weights for all starting points.
+
+\smallskip
+\noindent\emph{Choosing the weights.}
+In the finite-dimensional span of $h(X)$, minimize $\cE_b(v)$ subject to
+\[
+                  \two{v_i-h_i}\le r_i/50\qquad(i\in X).
+\]
+The feasible set is compact and contains $h$. At a minimizer write
+\[
+ \ell_i=(\cL v)_i,\qquad e_i=\sum_j b_{ij}\two{v_i-v_j}^2 .
+\]
+For a walk at $i$, count a stop as a step of length zero. Then
+$-\ell_i/(a_i+b_i)$ is the mean increment of $v$ and
+$e_i/(a_i+b_i)$ is its mean squared step. To make both small
+we will increase $a_i$ in proportion to $\two{\ell_i}/r_i$ and
+$e_i/r_i^2$. Since $\sum_i e_i=\cE_b(v)\le\cE_b(h)$, it remains
+to control the Laplacian. Let
+$\xi_i$ be the unit vector in the direction of $\ell_i$, or zero
+if $\ell_i=0$. The map $w_i=h_i-(r_i/50)\xi_i$ is feasible.
+The derivative of the energy
+at $v$ toward $w$ is nonnegative, so
+\[
+ 0\le4\sum_i\ip{\ell_i}{w_i-v_i}
+ =4\sum_i\ip{\ell_i}{h_i-v_i}-\frac4{50}\sum_i r_i\two{\ell_i}.
+\]
+By convexity, the first term on the right is at most
+$\cE_b(h)-\cE_b(v)$. In particular,
+$\sum_i r_i\two{\ell_i}\le25\cE_b(h)$. Set
+\begin{equation}\label{eq:rates}
+ a_i=\alpha_i+100\frac{\two{\ell_i}}{r_i}
+                   +1000\frac{e_i}{r_i^2}.
+\end{equation}
+Then $\sum_i(a_i-\alpha_i)r_i^2\le(100\cdot25+1000)\cE_b(h)$.
+The Lipschitz bound $\cE_b(h)\le L^2\cE_b(d)$ proves~\eqref{eq:budget}.
+
+\begin{samepage}
+\smallskip
+\noindent\emph{Comparing distances inside a ball.}
+Let $M=A+\cL$. We will use the following maximum principle.
+For $B\subseteq X$, let $\partial B$ consist of the vertices outside
+$B$ joined to $B$ by an edge of positive weight. If $MF\le MG$ on
+$B$ and $F\le G$ on $\partial B$, then $F\le G$ on $B$. Indeed, at
+a positive maximum of $F-G$ on $B$, every edge term in $M(F-G)$
+would be nonnegative and the term from $A$ would be positive.
+\par\end{samepage}
+
+Let
+\[
+ U=\max_{x\in X}\frac{\sum_z Q_{xz}d_{xz}^2}{r_x^2}.
+\]
+We must show that $U\le1$. Fix $i$ and let $B=\{j:d_{ij}<r_i/3\}$. Define
+\[
+ F_j=\sum_z Q_{jz}d_{iz}^2,\qquad H_j=\two{v_j-v_i}^2 .
+\]
+The quantity $F_j$ measures the mean squared distance of the endpoint
+from $i$ when the walk starts at $j$. Since $MQ=A$,
+$(MF)_j=a_jd_{ij}^2\le a_jr_i^2/9$ on $B$.
+
+We need a function that is small at $i$, large on $\partial B$,
+and has nonnegative image under $M$ on $B$. The function $H$
+vanishes at $i$. To see how much to add to it, expand the square
+and use~\eqref{eq:rates} to get
+\begin{align}
+ (MH)_j
+ &=a_jH_j+2\ip{\ell_j}{v_j-v_i}-e_j \notag\\
+ &\ge a_j\left(H_j-\frac{2r_j}{100}\sqrt{H_j}
+                         -\frac{r_j^2}{1000}\right)
+ \ge -\frac{a_jr_j^2}{500}.\label{eq:barrier}
+\end{align}
+The last step completes the square. On $B$, $r_j\le4r_i/3$.
+Since $(4/3)^2/500<1/250$, \eqref{eq:barrier} implies
+\[
+                 M(H+r_i^2/250)\ge0\quad\text{on }B .
+\]
+We add the same constant at every vertex, so its Laplacian vanishes.
+
+\smallskip
+\noindent\emph{Controlling the boundary.}
+Take $y\in\partial B$ and choose $x\in B$ with $b_{xy}>0$. Since
+the edge $xy$ is short,
+\[
+ \frac{r_i}{3}\le d_{iy}\le d_{ix}+\frac{r_x}{10}
+   \le \frac{r_i}{2},\qquad r_y\le\frac{3r_i}{2}.
+\]
+Thus $\tau(i,y)=d_{iy}$. By~\eqref{eq:local} and the constraints on $v$,
+\[
+ \sqrt{H_y}\ge d_{iy}-\frac{r_i+r_y}{50}\ge \frac{r_i}{4}.
+\]
+The triangle inequality and the definition of $U$ now give
+\[
+ F_y\le 2d_{iy}^2+2U r_y^2
+ \le\left(\frac12+\frac92 U\right)r_i^2
+ \le (8+72U)H_y .
+\]
+
+We can therefore compare $F$ with
+\[
+ G_j=\frac{r_i^2}{9}+(8+72U)\left(H_j+\frac{r_i^2}{250}\right).
+\]
+The boundary estimate gives $F\le G$ on $\partial B$, and the
+interior estimates give $MF\le MG$ on $B$. By the maximum principle,
+$F_i\le G_i$. Since $H_i=0$, only the constant terms in $G_i$
+remain. Divide by $r_i^2$ and maximize over $i$ to obtain
+\[
+ U\le\frac19+\frac{8+72U}{250}
+ \quad\Longrightarrow\quad U\le\frac{161}{801}<1 .\qedhere
+\]
+\end{proof}
+
+\begin{samepage}
+\begin{proof}[Proof of Lemma~\ref{lem:smooth}]
+Fix the weights $\alpha,b$ in Lemma~\ref{lem:weighted} and choose $a$
+by Lemma~\ref{lem:localize}. With $K=1$, the estimate at the start
+of Section~\ref{sec:localize} and~\eqref{eq:endpoint} give
+$\sum_j Q_{ij}\one{g_i-g_j}^2\le16r_i^2$. Since $a_i\ge\alpha_i$,
+the map in Lemma~\ref{lem:cotype} satisfies
+\begin{align*}
+ \sum_i\alpha_i\one{u_i-g_i}^2+\cE_b(u)
+ &\le 108\cdot16\sum_i a_i r_i^2\\
+ &\le 5000^2\left(\sum_i\alpha_i r_i^2+L^2\cE_b(d)\right),
+\end{align*}
+where the last step uses~\eqref{eq:budget}. This proves the weighted
+inequality. Apply Lemma~\ref{lem:weighted} and multiply the map by $K$
+to recover~\eqref{eq:smooth}. This completes the proof of
+Theorem~\ref{thm:rank}.
+\end{proof}
+\end{samepage}
+
+\bibliographystyle{amsalpha}
+\bibliography{L1-Dimension-Reduction-Two-Bounds}
+\end{document}
