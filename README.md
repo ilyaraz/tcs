@@ -31,3 +31,10 @@ $n^{0.0001} \cdot d^{O(1)}$. The previous best approximation was $O(\log^2 \log 
 by Andoni–Nguyen–Nikolov–Razenshteyn–Waingarten.
 * Simplified version of the embedding of edit distance on $\lbrace 0, 1\rbrace^d$ into $\ell_1$ with distortion $2^{O(\sqrt{\log d \log \log d})}$,
 which was shown before by Ostrovsky–Rabani.
+
+## Related results
+
+* $O_{\varepsilon}(\log d)$-approximate nearest neighbor data structure for $n$-point datasets in a general $d$-dimensional normed space with preprocessing time and space
+$n^{1 + \varepsilon} \cdot d^{O(1)}$ and query time $n^{\varepsilon} \cdot d^{O(1)}$. The previous best
+approximation in this regime was $e^{O(\log^{2/3} d \log^{1/3} \log d)}$ by Andoni–Naor–Nikolov–Razenshteyn–Waingarten. See
+[here](https://github.com/thesasho/NNS-anynorm).
